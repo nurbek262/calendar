@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf5f2">
+<title>Our Little Calendar ♡</title>
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf5f2;--paper:#fffdfc;--ink:#51434a;--muted:#9b8990;--line:#f0e3e5;
+  --rose:#d58e9e;--rose-dark:#b96f82;--rose-pale:#f8e9ed;
+  --blue:#9eb7ce;--green:#a5b69a;--gold:#d6b982;--shadow:0 14px 40px #8c65700d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 8% 0%,#f8e9ec 0,transparent 34%),radial-gradient(ellipse at 100% 22%,#f6eee5 0,transparent 30%),var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+button:hover{transform:translateY(-1px)}
+.wrap{max-width:1160px;margin:0 auto;padding:34px 22px 58px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:30px}
+.brand h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(29px,4vw,43px);margin:0;letter-spacing:-1.1px;color:#59454e}
+.brand h1 span{color:var(--rose-dark)!important}
+.brand p{margin:5px 0 0;color:var(--muted);font-size:13px;letter-spacing:.15px}
+.pill{border:1px solid #efdde2;border-radius:30px;padding:8px 14px;color:#a87986;font-size:12px;background:#fffaf9;box-shadow:0 4px 14px #9b65700a;white-space:nowrap}
+.panel{background:rgba(255,253,252,.94);border:1px solid #f0e4e6;border-radius:23px;padding:22px;box-shadow:var(--shadow)}
+.auth{max-width:440px;margin:9vh auto;position:relative;overflow:hidden}
+.auth:before{content:"♡";position:absolute;right:22px;top:5px;font:78px Georgia,serif;color:#f7e7eb;transform:rotate(12deg);pointer-events:none}
+.auth h2{font:400 30px Georgia,serif;margin:0 0 7px;color:#654e57;position:relative}
+.sub{color:var(--muted);font-size:13px;margin:0 0 22px;position:relative}
+label{display:block;font-size:12px;color:#987f88;margin:13px 0 6px;letter-spacing:.2px}
+input,select,textarea{width:100%;border:1px solid #eee1e4;border-radius:12px;background:#fff;padding:12px 13px;font:inherit;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:#d99eac;box-shadow:0 0 0 3px #f8e9ed}
+button{border:1px solid transparent;border-radius:12px;padding:10px 16px;background:var(--rose-dark);color:white;font:inherit;box-shadow:0 5px 14px #b96f8220}
+button:hover{background:#a95e73;box-shadow:0 7px 18px #b96f8228}
+button.secondary{background:#fff8f8;color:#856b75;border:1px solid #efdee3;box-shadow:none}
+button.secondary:hover{background:#f8ebee}
+button.danger{background:#fbefef;color:#a65f68;border:1px solid #f2dfe1;box-shadow:none}
+.wide{width:100%;margin-top:18px}
+.error{color:#a54f5b;font-size:13px;margin-top:10px;min-height:18px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.toolbar h2{font:400 28px Georgia,serif;margin:0;color:#654e57}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:19px;align-items:start}
+.side h3{font:400 21px Georgia,serif;margin:0 0 15px;color:#654e57}
+.legend{display:grid;gap:13px}
+.legend div{display:flex;align-items:center;gap:10px;font-size:13px;color:#76656c}
+.dot{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 4px #f8f0f1}
+.tip{font:italic 14px/1.75 Georgia,serif;color:#a1848d;margin-top:24px;padding-top:18px;border-top:1px solid #f1e5e7}
+#calendar{font-size:13px}
+.fc{--fc-border-color:#f0e6e7;--fc-page-bg-color:transparent;--fc-neutral-bg-color:#fcf7f6;--fc-today-bg-color:#fbf0f2;--fc-button-bg-color:#fff5f6;--fc-button-border-color:#f0dfe3;--fc-button-text-color:#876b75;--fc-button-hover-bg-color:#f8e9ed;--fc-button-hover-border-color:#eddae0;--fc-button-active-bg-color:#f2dfe4;--fc-button-active-border-color:#eddae0;--fc-event-border-color:transparent}
+.fc .fc-toolbar-title{font:400 22px Georgia,serif;color:#654e57}
+.fc .fc-button{box-shadow:none!important;text-transform:capitalize;font-size:12px;border-radius:9px;padding:7px 10px}
+.fc .fc-button:focus{box-shadow:0 0 0 3px #f8e9ed!important}
+.fc .fc-daygrid-day-number{color:#806d75;text-decoration:none;padding:8px}
+.fc .fc-col-header-cell-cushion{color:#a08790;text-decoration:none;font-weight:500;padding:10px 4px}
+.fc .fc-daygrid-day-frame{min-height:88px}
+.fc .fc-day-today .fc-daygrid-day-number{background:#f3dfe5;color:#9e5f72;border-radius:50%;margin:4px;padding:4px 7px}
+.fc-event{padding:3px 5px;border-radius:7px;cursor:pointer;font-size:12px}
+.fc .fc-list{border-color:var(--line);border-radius:12px;overflow:hidden}
+.fc .fc-list-event:hover td{background:#fcf3f4}
+.modalback{position:fixed;inset:0;background:#44343b66;backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modalback.open{display:flex}
+.modal{width:min(470px,100%);background:var(--paper);border:1px solid #f0e2e5;border-radius:23px;padding:23px;max-height:90vh;overflow:auto;box-shadow:0 22px 70px #39212b30}
+.modalhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.modal h3{font:400 26px Georgia,serif;margin:0;color:#654e57}
+.modalfoot{display:flex;justify-content:space-between;gap:8px;margin-top:19px;align-items:center}
+.hidden{display:none!important}
+@media(max-width:760px){
+ .wrap{padding:22px 12px 38px}.top{align-items:flex-start}.brand p{max-width:260px}.layout{grid-template-columns:1fr}.side{order:-1}.side .tip{display:none}.side{padding:17px 18px}.legend{grid-template-columns:1fr 1fr;gap:12px}.fc .fc-toolbar{flex-wrap:wrap;gap:8px}.fc .fc-toolbar-title{font-size:18px}.fc .fc-button{padding:.38em .52em}.panel{padding:15px;border-radius:19px}.toolbar h2{font-size:25px}
+}
+@media(max-width:420px){.pill{font-size:11px;padding:7px 10px}.actions{width:100%}.actions button{flex:1;padding:9px 10px;font-size:13px}.fc .fc-daygrid-day-frame{min-height:62px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="brand"><h1>Our Little Calendar <span>♡</span></h1><p>A little space for our plans, dreams and time together.</p></div>
+    <span class="pill" id="status">Private calendar</span>
+  </header>
+
+  <section id="login" class="panel auth">
+    <h2>Welcome, you two ♡</h2>
+    <p class="sub">Войдите, чтобы открыть ваш общий календарь.</p>
+    <label for="email">Ваш email</label><input id="email" type="email" autocomplete="username" placeholder="your@email.com">
+    <label for="password">Пароль</label><input id="password" type="password" autocomplete="current-password" placeholder="Пароль">
+    <button class="wide" id="loginBtn">Войти в наш календарь ♡</button>
+    <div class="error" id="loginError"></div>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="toolbar"><h2>Наши планы ♡</h2><div class="actions"><button class="secondary" id="todayBtn">Сегодня</button><button id="addBtn">＋ Добавить событие</button><button class="secondary" id="logoutBtn">Выйти</button></div></div>
+    <div class="layout">
+      <section class="panel"><div id="calendar"></div></section>
+      <aside class="panel side">
+        <h3>Маленькие планы</h3>
+        <div class="legend">
+          <div><i class="dot" style="background:var(--blue)"></i> Учёба / Study</div>
+          <div><i class="dot" style="background:var(--green)"></i> Reading</div>
+          <div><i class="dot" style="background:var(--rose)"></i> Время вместе</div>
+          <div><i class="dot" style="background:var(--gold)"></i> Другое</div>
+        </div>
+        <p class="tip">“The best things are often the little moments we plan — and the ones we don't.” ♡</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div class="modalback" id="modalBack">
+  <form class="modal" id="eventForm">
+    <div class="modalhead"><h3 id="modalTitle">Новое событие</h3><button type="button" class="secondary" id="closeModal">✕</button></div>
+    <input type="hidden" id="eventId">
+    <label for="eventTitle">Название</label><input id="eventTitle" required maxlength="100" placeholder="Например, English study">
+    <label for="eventCategory">Категория</label><select id="eventCategory"><option value="study">Учёба / Study</option><option value="reading">Reading</option><option value="together">Время вместе</option><option value="other">Другое</option></select>
+    <label for="eventStart">Начало</label><input id="eventStart" type="datetime-local" required>
+    <label for="eventEnd">Окончание</label><input id="eventEnd" type="datetime-local" required>
+    <label for="eventDescription">Заметка</label><textarea id="eventDescription" rows="3" placeholder="Что планируем? Что взять с собой?"></textarea>
+    <div class="modalfoot"><button type="button" class="danger" id="deleteBtn">Удалить</button><span style="flex:1"></span><button type="button" class="secondary" id="cancelBtn">Отмена</button><button type="submit" id="saveBtn">Сохранить</button></div>
+    <div class="error" id="eventError"></div>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/locales-all.global.min.js"></script>
+<script>
+const SUPABASE_URL = "https://hzxkajpomgizqxvgvdfb.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_eqNpYKmPb2dY1nxdy6D_mQ_YrlMU-H_";
+const CATEGORY = {
+  study:{name:"Учёба / Study",color:"#9eb7ce"},
+  reading:{name:"Reading",color:"#a5b69a"},
+  together:{name:"Время вместе",color:"#d58e9e"},
+  other:{name:"Другое",color:"#d6b982"}
+};
+let sb, calendar, events=[];
+const $=id=>document.getElementById(id);
+function showError(id,msg){$(id).textContent=msg||""}
+function localInputValue(date){const d=new Date(date.getTime()-date.getTimezoneOffset()*60000);return d.toISOString().slice(0,16)}
+function openModal(values={}){
+  $("eventForm").reset();showError("eventError","");
+  $("eventId").value=values.id||"";
+  $("eventTitle").value=values.title||"";
+  $("eventCategory").value=values.category||"study";
+  const start=values.start?new Date(values.start):new Date();
+  const end=values.end?new Date(values.end):new Date(start.getTime()+60*60*1000);
+  $("eventStart").value=localInputValue(start);$("eventEnd").value=localInputValue(end);
+  $("eventDescription").value=values.description||"";
+  $("modalTitle").textContent=values.id?"Изменить событие":"Новое событие";
+  $("deleteBtn").style.visibility=values.id?"visible":"hidden";
+  $("modalBack").classList.add("open");
+}
+function closeModal(){$("modalBack").classList.remove("open")}
+async function loadEvents(){
+  const {data,error}=await sb.from("calendar_events").select("*").order("start_at");
+  if(error){alert("Не удалось загрузить события: "+error.message);return}
+  events=data||[];
+  calendar.removeAllEvents();
+  events.forEach(e=>calendar.addEvent({id:e.id,title:e.title,start:e.start_at,end:e.end_at,backgroundColor:CATEGORY[e.category]?.color||CATEGORY.other.color,borderColor:"transparent",extendedProps:{category:e.category,description:e.description||""}}));
+}
+async function startApp(){
+  $("login").classList.add("hidden");$("app").classList.remove("hidden");$("status").textContent="Together ♡";
+  if(!calendar){
+    calendar=new FullCalendar.Calendar($("calendar"),{
+      locale:"ru",initialView:window.innerWidth<650?"listWeek":"dayGridMonth",height:"auto",
+      headerToolbar:{left:"prev,next",center:"title",right:"dayGridMonth,timeGridWeek,listWeek"},
+      buttonText:{today:"Сегодня",month:"Месяц",week:"Неделя",list:"Список"},
+      selectable:true,nowIndicator:true,
+      dateClick:info=>openModal({start:new Date(info.date),end:new Date(info.date.getTime()+3600000)}),
+      select:info=>openModal({start:info.start,end:info.end}),
+      eventClick:info=>{const e=events.find(x=>String(x.id)===String(info.event.id));if(e)openModal(e)}
+    });calendar.render();
+  }
+  await loadEvents();
+  if (!window.calendarRealtimeChannel) {
+    window.calendarRealtimeChannel = sb.channel("calendar-events-live")
+      .on("postgres_changes", { event: "*", schema: "public", table: "calendar_events" }, () => loadEvents())
+      .subscribe();
+  }
+}
+async function init(){
+  if(SUPABASE_URL.startsWith("PASTE_")||SUPABASE_ANON_KEY.startsWith("PASTE_")){
+    $("loginError").textContent="Сначала добавьте URL и anon key проекта Supabase в index.html.";
+    $("loginBtn").disabled=true;return;
+  }
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  const {data:{session}}=await sb.auth.getSession();
+  if(session)await startApp();
+}
+$("loginBtn").onclick=async()=>{
+  showError("loginError","");
+  if(!sb){showError("loginError","Не настроено подключение к базе данных. Проверьте настройки в index.html.");return}
+  $("loginBtn").disabled=true;
+  const {error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+  $("loginBtn").disabled=false;
+  if(error){showError("loginError","Не получилось войти. Проверьте email и пароль.");return}
+  await startApp();
+};
+$("logoutBtn").onclick=async()=>{await sb.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden");$("status").textContent="Private calendar"};
+$("addBtn").onclick=()=>openModal();
+$("todayBtn").onclick=()=>calendar.today();
+$("closeModal").onclick=$("cancelBtn").onclick=closeModal;
+$("modalBack").addEventListener("click",e=>{if(e.target===$("modalBack"))closeModal()});
+$("eventForm").onsubmit=async e=>{
+  e.preventDefault();showError("eventError","");
+  const start=new Date($("eventStart").value),end=new Date($("eventEnd").value);
+  if(end<=start){showError("eventError","Окончание должно быть позже начала.");return}
+  const row={title:$("eventTitle").value.trim(),category:$("eventCategory").value,start_at:start.toISOString(),end_at:end.toISOString(),description:$("eventDescription").value.trim()};
+  const id=$("eventId").value;
+  const result=id?await sb.from("calendar_events").update(row).eq("id",id):await sb.from("calendar_events").insert(row);
+  if(result.error){showError("eventError","Ошибка сохранения: "+result.error.message);return}
+  closeModal();await loadEvents();
+};
+$("deleteBtn").onclick=async()=>{
+  const id=$("eventId").value;if(!id||!confirm("Удалить это событие?"))return;
+  const {error}=await sb.from("calendar_events").delete().eq("id",id);
+  if(error){showError("eventError","Ошибка удаления: "+error.message);return}
+  closeModal();await loadEvents();
+};
+init();
+</script>
+</body>
+</html>
