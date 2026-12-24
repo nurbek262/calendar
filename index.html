@@ -1,169 +1,269 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f3ee">
-<title>Our Little Calendar ♡</title>
-<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.css" rel="stylesheet">
-<style>
-:root{--bg:#f7f3ee;--paper:#fffdfa;--ink:#383630;--muted:#89857d;--line:#e9e2d9;--rose:#c9828b;--blue:#789bbd;--green:#879d7c;--gold:#c5a56c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
-.brand h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(27px,4vw,39px);margin:0;letter-spacing:-.7px}.brand p{margin:3px 0 0;color:var(--muted);font-size:13px}
-.pill{border:1px solid var(--line);border-radius:30px;padding:7px 12px;color:var(--muted);font-size:12px;background:#fff9}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 30px #54452b08}
-.auth{max-width:440px;margin:8vh auto}.auth h2{font:500 27px Georgia,serif;margin:0 0 6px}.sub{color:var(--muted);font-size:13px;margin:0 0 20px}
-label{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:11px 12px;font:inherit;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:#c99aa0}button{border:0;border-radius:10px;padding:10px 15px;background:#4e5147;color:white;font:inherit;cursor:pointer}button.secondary{background:#f0ece6;color:var(--ink);border:1px solid var(--line)}button.danger{background:#f6e9e8;color:#9d555b}.wide{width:100%;margin-top:16px}.error{color:#a54f55;font-size:13px;margin-top:10px;min-height:18px}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}.toolbar h2{font:500 25px Georgia,serif;margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px}.side h3{font:500 19px Georgia,serif;margin:0 0 12px}.legend{display:grid;gap:10px}.legend div{display:flex;align-items:center;gap:9px;font-size:13px;color:#625f58}.dot{width:9px;height:9px;border-radius:50%}
-.tip{font:italic 14px Georgia,serif;color:#8b8176;margin-top:22px;line-height:1.6}
-#calendar{font-size:13px}.fc{--fc-border-color:var(--line);--fc-page-bg-color:transparent;--fc-neutral-bg-color:#f8f5f0;--fc-today-bg-color:#f8f0ed;--fc-button-bg-color:#f0ece6;--fc-button-border-color:#f0ece6;--fc-button-text-color:#4e4a43;--fc-button-hover-bg-color:#e7e0d7;--fc-button-hover-border-color:#e7e0d7;--fc-button-active-bg-color:#ded6cb;--fc-button-active-border-color:#ded6cb;--fc-event-border-color:transparent}.fc .fc-toolbar-title{font:500 20px Georgia,serif}.fc .fc-button{box-shadow:none!important;text-transform:capitalize;font-size:12px}.fc .fc-daygrid-day-number{color:#625f58;text-decoration:none}.fc .fc-col-header-cell-cushion{color:#8b857c;text-decoration:none;font-weight:500}.fc-event{padding:2px 4px;border-radius:5px;cursor:pointer}
-.modalback{position:fixed;inset:0;background:#25231f66;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modalback.open{display:flex}.modal{width:min(470px,100%);background:var(--paper);border-radius:18px;padding:22px;max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center}.modal h3{font:500 24px Georgia,serif;margin:0}.modalfoot{display:flex;justify-content:space-between;gap:8px;margin-top:18px}.hidden{display:none!important}
-@media(max-width:760px){.wrap{padding:20px 12px 35px}.layout{grid-template-columns:1fr}.side{order:-1}.side .tip{display:none}.fc .fc-toolbar{flex-wrap:wrap;gap:8px}.fc .fc-toolbar-title{font-size:18px}.fc .fc-button{padding:.35em .5em}.panel{padding:14px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Little World ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.css" rel="stylesheet">
+  <style>
+    :root{--bg:#f7f3ee;--paper:#fffdfa;--ink:#383630;--muted:#89857d;--line:#e9e2d9;--rose:#c9828b;--rose-light:#f7e8e9;--blue:#789bbd;--green:#879d7c;--gold:#c5a56c;--shadow:0 12px 35px #65534b12}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+    .auth{min-height:100vh;display:grid;place-items:center;padding:24px}.auth-card{width:min(420px,100%);background:var(--paper);padding:38px;border-radius:24px;box-shadow:var(--shadow);text-align:center}.brand{font:600 32px 'Playfair Display',serif}.sub{color:var(--muted);margin:8px 0 25px}.field{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:white;margin:7px 0;color:var(--ink)}.btn{border:0;border-radius:12px;padding:12px 18px;background:var(--rose);color:white;font-weight:600}.btn.secondary{background:var(--rose-light);color:#945c64}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.btn.danger{background:#f5e5e2;color:#9c554b}.error{color:#a64f4f;font-size:13px;min-height:20px}
+    .app{display:none;min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:245px;padding:28px 18px;background:#fffaf5;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:5}.logo{font:600 25px 'Playfair Display',serif;padding:0 12px 28px}.logo span{color:var(--rose)}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;text-align:left;padding:13px 14px;border-radius:12px;color:#716d66;font-weight:600}.nav button.active,.nav button:hover{background:var(--rose-light);color:#925d65}.side-bottom{margin-top:auto;color:var(--muted);font-size:12px;padding:12px}
+    main{margin-left:245px;padding:36px;max-width:1500px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}.eyebrow{color:var(--rose);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}.page-title{font:600 34px 'Playfair Display',serif;margin:5px 0}.date-label{color:var(--muted)}.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-bottom:20px}.panel h2{font:600 22px 'Playfair Display',serif;margin:0 0 16px}.hero{background:linear-gradient(120deg,#f7e8e9,#fff8ed);padding:32px;border-radius:22px;margin-bottom:20px}.hero h2{font:600 30px 'Playfair Display',serif;margin:8px 0}.hero p{color:#766b67;max-width:620px;line-height:1.7}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0}.stat{background:var(--paper);padding:20px;border:1px solid var(--line);border-radius:18px}.stat strong{display:block;font:600 28px 'Playfair Display',serif;color:var(--rose)}.stat span{font-size:13px;color:var(--muted)}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.item{padding:14px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item-title{font-weight:700}.meta{font-size:12px;color:var(--muted);margin-top:4px}.empty{color:var(--muted);padding:18px 0}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}.toolbar h2{margin:0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-grid .wide{grid-column:1/-1}textarea.field{min-height:90px;resize:vertical}.list-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:17px;margin:10px 0}.list-card h3{margin:0 0 6px;font-size:17px}.list-card p{white-space:pre-wrap;line-height:1.55;color:#6e6962}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.small{font-size:12px;padding:8px 11px}.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:var(--rose-light);color:#925d65;font-size:11px;font-weight:700}.done{opacity:.65}.done h3{text-decoration:line-through}.photo{width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-top:10px}#calendar{min-height:650px}.fc{font-size:14px}.fc .fc-button-primary{background:var(--rose);border-color:var(--rose)}.fc .fc-button-primary:disabled{background:#d7b1b5;border-color:#d7b1b5}.fc .fc-daygrid-day-number{color:var(--ink);text-decoration:none}.fc .fc-col-header-cell-cushion{color:var(--muted);text-decoration:none}.modal-back{position:fixed;inset:0;background:#28231f66;display:none;place-items:center;padding:16px;z-index:20}.modal{background:var(--paper);border-radius:20px;padding:24px;width:min(540px,100%);max-height:90vh;overflow:auto}.modal h2{font:600 24px 'Playfair Display',serif;margin:0 0 16px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.note{font-size:12px;color:var(--muted);line-height:1.5}
+    @media(max-width:800px){.sidebar{position:static;width:auto;height:auto;padding:12px;display:block;border-right:0;border-bottom:1px solid var(--line)}.logo{padding:5px 8px 12px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:10px}.side-bottom{display:none}main{margin:0;padding:20px 14px}.page-title{font-size:28px}.stats{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.hero{padding:23px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}}
+  </style>
 </head>
 <body>
-<main class="wrap">
-  <header class="top">
-    <div class="brand"><h1>Our Little Calendar <span style="color:#c9828b">♡</span></h1><p>A little space for our plans, dreams and time together.</p></div>
-    <span class="pill" id="status">Private calendar</span>
-  </header>
-
-  <section id="login" class="panel auth">
-    <h2>Welcome, you two ♡</h2>
-    <p class="sub">Войдите, чтобы открыть ваш общий календарь.</p>
-    <label for="email">Общий email аккаунта</label><input id="email" type="email" autocomplete="username" placeholder="your.shared@email.com">
-    <label for="password">Общий пароль</label><input id="password" type="password" autocomplete="current-password" placeholder="Пароль">
-    <button class="wide" id="loginBtn">Войти в наш календарь</button>
-    <div class="error" id="loginError"></div>
-  </section>
-
-  <section id="app" class="hidden">
-    <div class="toolbar"><h2>Наши планы</h2><div class="actions"><button class="secondary" id="todayBtn">Сегодня</button><button id="addBtn">＋ Добавить событие</button><button class="secondary" id="logoutBtn">Выйти</button></div></div>
-    <div class="layout">
-      <section class="panel"><div id="calendar"></div></section>
-      <aside class="panel side">
-        <h3>Наши категории</h3>
-        <div class="legend">
-          <div><i class="dot" style="background:var(--blue)"></i> Учёба / Study</div>
-          <div><i class="dot" style="background:var(--green)"></i> Reading</div>
-          <div><i class="dot" style="background:var(--rose)"></i> Время вместе</div>
-          <div><i class="dot" style="background:var(--gold)"></i> Другое</div>
-        </div>
-        <p class="tip">“The best things are often the little moments we plan — and the ones we don't.”</p>
-      </aside>
+  <section class="auth" id="authScreen">
+    <div class="auth-card">
+      <div class="brand">Our Little World <span style="color:#c9828b">♡</span></div>
+      <div class="sub">A little place for the two of us.</div>
+      <input class="field" id="email" type="email" placeholder="Email" autocomplete="username">
+      <input class="field" id="password" type="password" placeholder="Password" autocomplete="current-password">
+      <button class="btn" style="width:100%;margin-top:10px" id="loginBtn">Войти</button>
+      <div class="error" id="authError"></div>
+      <div class="note">Войдите под одним из двух созданных аккаунтов.</div>
     </div>
   </section>
-</main>
 
-<div class="modalback" id="modalBack">
-  <form class="modal" id="eventForm">
-    <div class="modalhead"><h3 id="modalTitle">Новое событие</h3><button type="button" class="secondary" id="closeModal">✕</button></div>
-    <input type="hidden" id="eventId">
-    <label for="eventTitle">Название</label><input id="eventTitle" required maxlength="100" placeholder="Например, English study">
-    <label for="eventCategory">Категория</label><select id="eventCategory"><option value="study">Учёба / Study</option><option value="reading">Reading</option><option value="together">Время вместе</option><option value="other">Другое</option></select>
-    <label for="eventStart">Начало</label><input id="eventStart" type="datetime-local" required>
-    <label for="eventEnd">Окончание</label><input id="eventEnd" type="datetime-local" required>
-    <label for="eventDescription">Заметка</label><textarea id="eventDescription" rows="3" placeholder="Что планируем? Что взять с собой?"></textarea>
-    <div class="modalfoot"><button type="button" class="danger" id="deleteBtn">Удалить</button><span style="flex:1"></span><button type="button" class="secondary" id="cancelBtn">Отмена</button><button type="submit" id="saveBtn">Сохранить</button></div>
-    <div class="error" id="eventError"></div>
-  </form>
-</div>
+  <div class="app" id="app">
+    <aside class="sidebar">
+      <div class="logo">Our Little <span>World ♡</span></div>
+      <nav class="nav">
+        <button class="active" data-page="home">♡ Главная</button>
+        <button data-page="calendar">▦ Календарь</button>
+        <button data-page="wishes">✧ Желания</button>
+        <button data-page="memories">▧ Воспоминания</button>
+        <button data-page="letters">✉ Письма</button>
+      </nav>
+      <div class="side-bottom">A little world made by two hearts.</div>
+    </aside>
+    <main>
+      <header class="top">
+        <div><div class="eyebrow">Our little space</div><h1 class="page-title" id="pageTitle">Добро пожаловать ♡</h1><div class="date-label" id="today"></div></div>
+        <button class="btn ghost small" id="logoutBtn">Выйти</button>
+      </header>
+      <section id="homePage" class="page">
+        <div class="hero"><div class="eyebrow">Just for us</div><h2>Our Little World ♡</h2><p>The best things are often the little moments we plan — and the ones we don't.<br>Самое прекрасное часто скрывается в маленьких моментах: одни мы планируем, а другие случаются сами собой.</p></div>
+        <div class="stats">
+          <div class="stat"><strong id="eventCount">—</strong><span>Предстоящих событий</span></div>
+          <div class="stat"><strong id="wishCount">—</strong><span>Общих желаний</span></div>
+          <div class="stat"><strong id="memoryCount">—</strong><span>Воспоминаний</span></div>
+        </div>
+        <div class="two">
+          <div class="panel"><h2>Скоро ♡</h2><div id="upcomingEvents" class="empty">Загрузка...</div></div>
+          <div class="panel"><h2>Вопрос дня</h2><p id="dailyQuestion" style="line-height:1.7">Если бы завтра был свободный день только для вас двоих, как бы вы его провели?</p><button class="btn secondary small" id="newQuestion">Другой вопрос</button></div>
+        </div>
+      </section>
+      <section id="calendarPage" class="page" hidden>
+        <div class="panel"><div class="toolbar"><h2>Наш календарь</h2><button class="btn" id="addEventBtn">+ Добавить событие</button></div><div id="calendar"></div></div>
+      </section>
+      <section id="wishesPage" class="page" hidden>
+        <div class="panel"><div class="toolbar"><h2>Наш список желаний ✧</h2><button class="btn" id="addWishBtn">+ Добавить желание</button></div><div id="wishesList" class="empty">Загрузка...</div></div>
+      </section>
+      <section id="memoriesPage" class="page" hidden>
+        <div class="panel"><div class="toolbar"><h2>Маленькие воспоминания</h2><button class="btn" id="addMemoryBtn">+ Сохранить момент</button></div><div id="memoriesList" class="empty">Загрузка...</div><div class="note">Для фотографии пока используется ссылка на изображение. Загрузка файлов с устройства потребует отдельно настроить Supabase Storage.</div></div>
+      </section>
+      <section id="lettersPage" class="page" hidden>
+        <div class="panel"><div class="toolbar"><h2>Письма друг другу ✉</h2><button class="btn" id="addLetterBtn">+ Написать письмо</button></div><div id="lettersList" class="empty">Загрузка...</div><div class="note">Дата открытия скрывает письмо только в интерфейсе сайта. Оба авторизованных пользователя технически имеют доступ к данным письма.</div></div>
+      </section>
+    </main>
+  </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/locales-all.global.min.js"></script>
-<script>
+  <div class="modal-back" id="modalBack"><div class="modal"><h2 id="modalTitle">Добавить</h2><div id="modalBody"></div><div class="modal-actions"><button class="btn ghost" id="cancelModal">Отмена</button><button class="btn" id="saveModal">Сохранить</button></div></div></div>
 
-const SUPABASE_URL = "https://hzxkajpomgizqxvgvdfb.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_eqNpYKmPb2dY1nxdy6D_mQ_YrlMU-H_";
-const CATEGORY = {
-  study:{name:"Учёба / Study",color:"#789bbd"},
-  reading:{name:"Reading",color:"#879d7c"},
-  together:{name:"Время вместе",color:"#c9828b"},
-  other:{name:"Другое",color:"#c5a56c"}
-};
-let sb, calendar, events=[];
-const $=id=>document.getElementById(id);
-function showError(id,msg){$(id).textContent=msg||""}
-function localInputValue(date){const d=new Date(date.getTime()-date.getTimezoneOffset()*60000);return d.toISOString().slice(0,16)}
-function openModal(values={}){
-  $("eventForm").reset();showError("eventError","");
-  $("eventId").value=values.id||"";
-  $("eventTitle").value=values.title||"";
-  $("eventCategory").value=values.category||"study";
-  const start=values.start?new Date(values.start):new Date();
-  const end=values.end?new Date(values.end):new Date(start.getTime()+60*60*1000);
-  $("eventStart").value=localInputValue(start);$("eventEnd").value=localInputValue(end);
-  $("eventDescription").value=values.description||"";
-  $("modalTitle").textContent=values.id?"Изменить событие":"Новое событие";
-  $("deleteBtn").style.visibility=values.id?"visible":"hidden";
-  $("modalBack").classList.add("open");
-}
-function closeModal(){$("modalBack").classList.remove("open")}
-async function loadEvents(){
-  const {data,error}=await sb.from("calendar_events").select("*").order("start_at");
-  if(error){alert("Не удалось загрузить события: "+error.message);return}
-  events=data||[];
-  calendar.removeAllEvents();
-  events.forEach(e=>calendar.addEvent({id:e.id,title:e.title,start:e.start_at,end:e.end_at,backgroundColor:CATEGORY[e.category]?.color||CATEGORY.other.color,borderColor:"transparent",extendedProps:{category:e.category,description:e.description||""}}));
-}
-async function startApp(){
-  $("login").classList.add("hidden");$("app").classList.remove("hidden");$("status").textContent="Together ♡";
-  if(!calendar){
-    calendar=new FullCalendar.Calendar($("calendar"),{
-      locale:"ru",initialView:window.innerWidth<650?"listWeek":"dayGridMonth",height:"auto",
-      headerToolbar:{left:"prev,next",center:"title",right:"dayGridMonth,timeGridWeek,listWeek"},
-      buttonText:{today:"Сегодня",month:"Месяц",week:"Неделя",list:"Список"},
-      selectable:true,nowIndicator:true,
-      dateClick:info=>openModal({start:new Date(info.date),end:new Date(info.date.getTime()+3600000)}),
-      select:info=>openModal({start:info.start,end:info.end}),
-      eventClick:info=>{const e=events.find(x=>String(x.id)===String(info.event.id));if(e)openModal(e)}
-    });calendar.render();
-  }
-  await loadEvents();
-}
-async function init(){
-  if(SUPABASE_URL.startsWith("PASTE_")||SUPABASE_ANON_KEY.startsWith("PASTE_")){
-    $("loginError").textContent="Сначала добавьте URL и anon key проекта Supabase в index.html.";
-    $("loginBtn").disabled=true;return;
-  }
-  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-  const {data:{session}}=await sb.auth.getSession();
-  if(session)await startApp();
-}
-$("loginBtn").onclick=async()=>{
-  showError("loginError","");
-  if(!sb){showError("loginError","Не настроено подключение к базе данных. Проверьте настройки в index.html.");return}
-  $("loginBtn").disabled=true;
-  const {error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
-  $("loginBtn").disabled=false;
-  if(error){showError("loginError","Не получилось войти. Проверьте email и пароль.");return}
-  await startApp();
-};
-$("logoutBtn").onclick=async()=>{await sb.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden");$("status").textContent="Private calendar"};
-$("addBtn").onclick=()=>openModal();
-$("todayBtn").onclick=()=>calendar.today();
-$("closeModal").onclick=$("cancelBtn").onclick=closeModal;
-$("modalBack").addEventListener("click",e=>{if(e.target===$("modalBack"))closeModal()});
-$("eventForm").onsubmit=async e=>{
-  e.preventDefault();showError("eventError","");
-  const start=new Date($("eventStart").value),end=new Date($("eventEnd").value);
-  if(end<=start){showError("eventError","Окончание должно быть позже начала.");return}
-  const row={title:$("eventTitle").value.trim(),category:$("eventCategory").value,start_at:start.toISOString(),end_at:end.toISOString(),description:$("eventDescription").value.trim()};
-  const id=$("eventId").value;
-  const result=id?await sb.from("calendar_events").update(row).eq("id",id):await sb.from("calendar_events").insert(row);
-  if(result.error){showError("eventError","Ошибка сохранения: "+result.error.message);return}
-  closeModal();await loadEvents();
-};
-$("deleteBtn").onclick=async()=>{
-  const id=$("eventId").value;if(!id||!confirm("Удалить это событие?"))return;
-  const {error}=await sb.from("calendar_events").delete().eq("id",id);
-  if(error){showError("eventError","Ошибка удаления: "+error.message);return}
-  closeModal();await loadEvents();
-};
-init();
-</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.js"></script>
+  <script>
+    // Supabase connection for the existing project
+    const SUPABASE_URL = "https://hzxkajpomgizqxvgvdfb.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_eqNpYKmPb2dY1nxdy6D_mQ_YrlMU-H_";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const $ = id => document.getElementById(id);
+    let calendar = null;
+    let modalSave = null;
+    let cachedEvents = [], cachedWishes = [], cachedMemories = [], cachedLetters = [];
+
+    const questions = [
+      "Какое маленькое приключение нам стоит устроить в ближайшее время?",
+      "Какой момент вместе тебе хотелось бы пережить ещё раз?",
+      "Куда бы мы отправились, если бы могли спонтанно уехать завтра?",
+      "Какой новый ритуал мог бы стать только нашим?",
+      "Что простое всегда поднимает тебе настроение?",
+      "Как выглядел бы наш идеальный вечер без планов?",
+      "Какую мечту нам стоит превратить в общий план?"
+    ];
+
+    function setError(message){ $('authError').textContent = message || ''; }
+    function showApp(){
+      $('authScreen').style.display='none'; $('app').style.display='block';
+      $('today').textContent = new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+      loadAll();
+    }
+    async function checkSession(){
+      const {data:{session}} = await sb.auth.getSession();
+      if(session) showApp();
+    }
+    $('loginBtn').addEventListener('click', async()=>{
+      setError('');
+      const email=$('email').value.trim(), password=$('password').value;
+      if(!email||!password){setError('Введите email и пароль.');return;}
+      $('loginBtn').disabled=true; $('loginBtn').textContent='Входим...';
+      const {error}=await sb.auth.signInWithPassword({email,password});
+      $('loginBtn').disabled=false; $('loginBtn').textContent='Войти';
+      if(error) setError(error.message); else showApp();
+    });
+    $('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});
+    $('logoutBtn').addEventListener('click',async()=>{await sb.auth.signOut();location.reload()});
+
+    document.querySelectorAll('.nav button').forEach(btn=>btn.addEventListener('click',()=>{
+      document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b===btn));
+      document.querySelectorAll('.page').forEach(p=>p.hidden=true);
+      $(btn.dataset.page+'Page').hidden=false;
+      const titles={home:'Добро пожаловать ♡',calendar:'Наш календарь',wishes:'Наши желания',memories:'Наши воспоминания',letters:'Письма друг другу'};
+      $('pageTitle').textContent=titles[btn.dataset.page];
+      if(btn.dataset.page==='calendar' && calendar) calendar.updateSize();
+    }));
+
+    async function fetchRows(table, order='created_at'){
+      const {data,error}=await sb.from(table).select('*').order(order,{ascending:false,nullsFirst:false});
+      if(error) throw error; return data||[];
+    }
+    async function loadAll(){
+      try{
+        const [ev,wi,me,le]=await Promise.all([
+          fetchRows('calendar_events','start_at'),fetchRows('wishes'),fetchRows('memories','memory_date'),fetchRows('letters')
+        ]);
+        cachedEvents=ev;cachedWishes=wi;cachedMemories=me;cachedLetters=le;
+        renderHome();renderWishes();renderMemories();renderLetters();initCalendar();
+      }catch(e){console.error(e);alert('Не удалось загрузить данные: '+e.message+'. Проверьте, что SQL выполнен в нужном проекте Supabase.');}
+    }
+    function renderHome(){
+      const now=new Date();
+      const upcoming=cachedEvents.filter(x=>new Date(x.start_at)>=now).sort((a,b)=>new Date(a.start_at)-new Date(b.start_at)).slice(0,5);
+      $('eventCount').textContent=upcoming.length;$('wishCount').textContent=cachedWishes.filter(x=>!x.done).length;$('memoryCount').textContent=cachedMemories.length;
+      $('upcomingEvents').innerHTML=upcoming.length?upcoming.map(x=>`<div class="item"><div class="item-title">${esc(x.title)}</div><div class="meta">${fmtDate(x.start_at)} · ${esc(x.category||'Событие')}</div></div>`).join(''):'Пока нет запланированных событий. Добавьте что-нибудь хорошее ♡';
+    }
+    function initCalendar(){
+      if(calendar){calendar.removeAllEvents();calendar.addEventSource(calendarEvents());return;}
+      calendar=new FullCalendar.Calendar($('calendar'),{
+        initialView:'dayGridMonth',height:'auto',locale:'ru',firstDay:1,headerToolbar:{left:'prev,next today',center:'title',right:'dayGridMonth,timeGridWeek,listMonth'},
+        buttonText:{today:'Сегодня',month:'Месяц',week:'Неделя',list:'Список'},
+        dateClick:info=>openEventForm(null,info.dateStr),
+        eventClick:info=>{const item=cachedEvents.find(x=>String(x.id)===String(info.event.id));if(item)openEventForm(item);},
+        events:calendarEvents()
+      });calendar.render();
+    }
+    function calendarEvents(){return cachedEvents.map(x=>({id:x.id,title:x.title,start:x.start_at,end:x.end_at||null,extendedProps:{category:x.category}}));}
+    $('addEventBtn').addEventListener('click',()=>openEventForm());
+    function openEventForm(item=null,date=''){
+      const start=item?.start_at?toLocal(item.start_at):(date?date+'T12:00':toLocal(new Date()));
+      const end=item?.end_at?toLocal(item.end_at):addHour(start);
+      showModal(item?'Изменить событие':'Новое событие',`
+        <input class="field" id="fTitle" placeholder="Название события" value="${attr(item?.title||'')}">
+        <div class="form-grid"><select class="field" id="fCategory"><option>Study</option><option>Reading</option><option>Together</option><option>Other</option></select><input class="field" id="fStart" type="datetime-local" value="${attr(start)}"><input class="field" id="fEnd" type="datetime-local" value="${attr(end)}"></div>
+        <textarea class="field" id="fDescription" placeholder="Заметка">${esc(item?.description||'')}</textarea>
+        ${item?'<button class="btn danger small" id="deleteCurrent">Удалить событие</button>':''}
+      `,async()=>{
+        const title=$('fTitle').value.trim();if(!title)throw Error('Укажите название события.');
+        const row={title,category:$('fCategory').value,start_at:new Date($('fStart').value).toISOString(),end_at:$('fEnd').value?new Date($('fEnd').value).toISOString():null,description:$('fDescription').value.trim()};
+        const result=item?await sb.from('calendar_events').update(row).eq('id',item.id):await sb.from('calendar_events').insert(row);
+        if(result.error)throw result.error;await loadAll();
+      });
+      if(item)setTimeout(()=>$('fCategory').value=item.category||'Other',0);
+      if(item)setTimeout(()=>$('deleteCurrent')?.addEventListener('click',async()=>{if(confirm('Удалить это событие?')){const {error}=await sb.from('calendar_events').delete().eq('id',item.id);if(error)alert(error.message);else{closeModal();await loadAll();}}}),0);
+    }
+
+    $('addWishBtn').addEventListener('click',()=>openWishForm());
+    function openWishForm(item=null){
+      showModal(item?'Изменить желание':'Новое желание',`
+        <input class="field" id="fTitle" placeholder="О чём мечтаете?" value="${attr(item?.title||'')}">
+        <select class="field" id="fCategory"><option>Вместе</option><option>Путешествия</option><option>Впечатления</option><option>Покупки</option><option>Дом</option><option>Другое</option></select>
+        <textarea class="field" id="fDescription" placeholder="Подробности">${esc(item?.description||'')}</textarea>
+        ${item?`<label><input type="checkbox" id="fDone" ${item.done?'checked':''}> Уже исполнили ♡</label>`:''}
+      `,async()=>{
+        const title=$('fTitle').value.trim();if(!title)throw Error('Напишите желание.');
+        const row={title,category:$('fCategory').value,description:$('fDescription').value.trim(),done:item?$('fDone').checked:false};
+        const result=item?await sb.from('wishes').update(row).eq('id',item.id):await sb.from('wishes').insert(row);
+        if(result.error)throw result.error;await loadAll();
+      });
+      if(item)setTimeout(()=>$('fCategory').value=item.category||'Вместе',0);
+    }
+    function renderWishes(){
+      $('wishesList').innerHTML=cachedWishes.length?cachedWishes.map(x=>`<div class="list-card ${x.done?'done':''}"><span class="tag">${esc(x.category||'Вместе')}</span><h3>${esc(x.title)}</h3>${x.description?`<p>${esc(x.description)}</p>`:''}<div class="actions"><button class="btn secondary small" data-edit-wish="${attr(x.id)}">Изменить</button><button class="btn ghost small" data-delete-wish="${attr(x.id)}">Удалить</button></div></div>`).join(''):'Пока здесь пусто. Запишите вашу первую общую мечту ♡';
+      document.querySelectorAll('[data-edit-wish]').forEach(b=>b.onclick=()=>openWishForm(cachedWishes.find(x=>String(x.id)===b.dataset.editWish)));
+      document.querySelectorAll('[data-delete-wish]').forEach(b=>b.onclick=()=>deleteRow('wishes',b.dataset.deleteWish));
+    }
+
+    $('addMemoryBtn').addEventListener('click',()=>openMemoryForm());
+    function openMemoryForm(item=null){
+      showModal(item?'Изменить воспоминание':'Сохранить момент',`
+        <input class="field" id="fTitle" placeholder="Название момента" value="${attr(item?.title||'')}">
+        <input class="field" id="fDate" type="date" value="${attr(item?.memory_date||new Date().toISOString().slice(0,10))}">
+        <input class="field" id="fPhoto" type="url" placeholder="Ссылка на фотографию (необязательно)" value="${attr(item?.photo_url||'')}">
+        <textarea class="field" id="fDescription" placeholder="Расскажите, что хочется сохранить...">${esc(item?.description||'')}</textarea>
+      `,async()=>{
+        const title=$('fTitle').value.trim();if(!title)throw Error('Добавьте название.');
+        const row={title,memory_date:$('fDate').value||null,photo_url:$('fPhoto').value.trim()||null,description:$('fDescription').value.trim()};
+        const result=item?await sb.from('memories').update(row).eq('id',item.id):await sb.from('memories').insert(row);
+        if(result.error)throw result.error;await loadAll();
+      });
+    }
+    function renderMemories(){
+      $('memoriesList').innerHTML=cachedMemories.length?cachedMemories.map(x=>`<div class="list-card"><h3>${esc(x.title)}</h3><div class="meta">${x.memory_date?fmtDate(x.memory_date):''}</div>${x.photo_url?`<img class="photo" src="${attr(x.photo_url)}" alt="Воспоминание" onerror="this.style.display='none'">`:''}${x.description?`<p>${esc(x.description)}</p>`:''}<div class="actions"><button class="btn secondary small" data-edit-memory="${attr(x.id)}">Изменить</button><button class="btn ghost small" data-delete-memory="${attr(x.id)}">Удалить</button></div></div>`).join(''):'Сохраняйте здесь ваши маленькие и большие моменты ♡';
+      document.querySelectorAll('[data-edit-memory]').forEach(b=>b.onclick=()=>openMemoryForm(cachedMemories.find(x=>String(x.id)===b.dataset.editMemory)));
+      document.querySelectorAll('[data-delete-memory]').forEach(b=>b.onclick=()=>deleteRow('memories',b.dataset.deleteMemory));
+    }
+
+    $('addLetterBtn').addEventListener('click',()=>openLetterForm());
+    function openLetterForm(item=null){
+      showModal(item?'Изменить письмо':'Новое письмо',`
+        <input class="field" id="fTitle" placeholder="Название письма" value="${attr(item?.title||'')}">
+        <select class="field" id="fRecipient"><option value="both">Нам обоим</option><option value="her">Ей</option><option value="me">Мне</option></select>
+        <label class="note">Дата, до которой письмо будет закрыто</label><input class="field" id="fUnlock" type="date" value="${attr(item?.unlock_date||'')}">
+        <textarea class="field" id="fBody" style="min-height:170px" placeholder="Напишите всё, что хочется сказать...">${esc(item?.body||'')}</textarea>
+      `,async()=>{
+        const title=$('fTitle').value.trim(),body=$('fBody').value.trim();if(!title||!body)throw Error('Укажите название и текст письма.');
+        const row={title,recipient:$('fRecipient').value,unlock_date:$('fUnlock').value||null,body};
+        const result=item?await sb.from('letters').update(row).eq('id',item.id):await sb.from('letters').insert(row);
+        if(result.error)throw result.error;await loadAll();
+      });
+      if(item)setTimeout(()=>$('fRecipient').value=item.recipient||'both',0);
+    }
+    function renderLetters(){
+      const today=new Date().toISOString().slice(0,10);
+      $('lettersList').innerHTML=cachedLetters.length?cachedLetters.map(x=>{
+        const locked=x.unlock_date&&x.unlock_date>today;
+        return `<div class="list-card"><span class="tag">${locked?'♡ Открыть '+fmtDate(x.unlock_date):'♡ Можно читать'}</span><h3>${esc(x.title)}</h3><div class="meta">${x.recipient==='her'?'Для неё':x.recipient==='me'?'Для меня':'Нам обоим'}</div>${locked?'<p>Это письмо пока хранит свой секрет. Вернитесь в нужный день ♡</p>':`<p>${esc(x.body)}</p>`}<div class="actions"><button class="btn secondary small" data-edit-letter="${attr(x.id)}">Изменить</button><button class="btn ghost small" data-delete-letter="${attr(x.id)}">Удалить</button></div></div>`;
+      }).join(''):'Пусть здесь появятся слова, к которым захочется возвращаться ♡';
+      document.querySelectorAll('[data-edit-letter]').forEach(b=>b.onclick=()=>openLetterForm(cachedLetters.find(x=>String(x.id)===b.dataset.editLetter)));
+      document.querySelectorAll('[data-delete-letter]').forEach(b=>b.onclick=()=>deleteRow('letters',b.dataset.deleteLetter));
+    }
+
+    async function deleteRow(table,id){if(!confirm('Точно удалить?'))return;const {error}=await sb.from(table).delete().eq('id',id);if(error)alert(error.message);else loadAll();}
+    function showModal(title,body,onSave){
+      $('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalBack').style.display='grid';modalSave=onSave;
+    }
+    function closeModal(){$('modalBack').style.display='none';modalSave=null;}
+    $('cancelModal').onclick=closeModal;
+    $('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeModal()});
+    $('saveModal').onclick=async()=>{
+      if(!modalSave)return;$('saveModal').disabled=true;$('saveModal').textContent='Сохраняем...';
+      try{await modalSave();closeModal();}catch(e){alert(e.message||'Не удалось сохранить.');}
+      finally{$('saveModal').disabled=false;$('saveModal').textContent='Сохранить';}
+    };
+    $('newQuestion').onclick=()=>{$('dailyQuestion').textContent=questions[Math.floor(Math.random()*questions.length)]};
+    function fmtDate(value){if(!value)return '';const d=new Date(value);return isNaN(d)?value:new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric',hour:value.includes('T')?'2-digit':undefined,minute:value.includes('T')?'2-digit':undefined}).format(d);}
+    function toLocal(value){const d=new Date(value);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);}
+    function addHour(value){const d=new Date(value);d.setHours(d.getHours()+1);return toLocal(d);}
+    function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    function attr(value){return esc(value).replace(/`/g,'&#96;');}
+    checkSession();
+  </script>
 </body>
 </html>
